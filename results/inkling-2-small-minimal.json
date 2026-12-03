@@ -1,0 +1,45 @@
+{
+  "benchmark": "skateboard",
+  "prompt": "minimal",
+  "model": "Inkling-2-Small",
+  "endpoint": "http://192.168.11.36:8002/v1",
+  "timestamp": "2026-12-03T15:17:18+01:00",
+  "params": {
+    "max_tokens": 128000
+  },
+  "reasoning": {
+    "requested": "default",
+    "effort": null
+  },
+  "contributor": "beelzetron",
+  "hardware": {
+    "os": "Linux 7.0.0-1019-nvidia",
+    "cpu": "Cortex-X925",
+    "ram_gb": 256
+  },
+  "engine": {
+    "name": "TensorFold"
+  },
+  "quantization": "EXL3 2.55 bpw",
+  "note": "nvidia GB10 pair",
+  "seconds": 189.0,
+  "usage": {
+    "prompt_tokens": 44,
+    "completion_tokens": 6098,
+    "total_tokens": 6142,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3327
+    }
+  },
+  "reasoning_tokens": 3327,
+  "finish_reason": "stop",
+  "content_len": 6877,
+  "svg_len": 5844,
+  "has_animation": true,
+  "uses_js": false,
+  "error": null,
+  "file": "results/inkling-2-small-minimal.svg"
+}
