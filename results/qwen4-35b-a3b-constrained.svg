@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- ================= SKATER ON A HALF-PIPE =================
+       Physics notes:
+       * Pendulum: skater released from rest at the left coping (v=0), accelerates
+         down the transition, is fastest on the flat, decelerates going up.
+       * Speed/height: keySplines make motion slow near the coping extremes and
+         fast at the bottom (energy exchange potential <-> kinetic).
+       * Gravity: the airborne segment is two quadratic Beziers (exact parabolic
+         arcs), decelerating up, accelerating down; fall time < rise time because
+         the landing point (y=280) is higher than the launch point (y=389).
+       * Trick: the board spins a full 360 degrees during the flight and is fully
+         re-aligned ~0.3s before touchdown (stall-drop back onto the transition).
+       * Seamless loop: every animation is 8s and the rig starts and ends at the
+         same point (left coping) with zero velocity and identical orientation.
+    =========================================================== -->
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ec9ee"/>
+      <stop offset="1" stop-color="#eaf6ff"/>
+    </linearGradient>
+    <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9b9b9"/>
+      <stop offset="1" stop-color="#8f8f8f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- BACKGROUND: sky, sun, clouds -->
+  <g id="background">
+    <rect x="0" y="0" width="800" height="500" fill="url(#sky)"/>
+    <circle cx="700" cy="65" r="30" fill="#ffd75e"/>
+    <g fill="#ffffff" opacity="0.9">
+      <!-- clouds drift gently and return, so they loop seamlessly too -->
+      <g>
+        <ellipse cx="180" cy="80" rx="45" ry="14"/>
+        <ellipse cx="210" cy="70" rx="30" ry="12"/>
+        <animateTransform attributeName="transform" type="translate"
+          values="0 0; 26 0; 0 0" dur="16s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <ellipse cx="520" cy="55" rx="38" ry="12"/>
+        <ellipse cx="545" cy="47" rx="24" ry="10"/>
+        <animateTransform attributeName="transform" type="translate"
+          values="0 0; -22 0; 0 0" dur="16s" repeatCount="indefinite"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- HALF-PIPE: two facing quarter pipes, decks, coping, ground -->
+  <g id="halfpipe">
+    <!-- ground -->
+    <rect x="0" y="430" width="800" height="70" fill="#6f7d6a"/>
+    <rect x="0" y="400" width="800" height="32" fill="#7d7d7d"/>
+    <!-- left quarter-pipe solid wedge -->
+    <path d="M120,180 C120,300 150,400 260,400 L260,432 L100,432 L100,180 Z"
+          fill="url(#concrete)" stroke="#5a5a5a" stroke-width="2"/>
+    <!-- right quarter-pipe solid wedge -->
+    <path d="M680,180 C680,300 650,400 540,400 L540,432 L700,432 L700,180 Z"
+          fill="url(#concrete)" stroke="#5a5a5a" stroke-width="2"/>
+    <!-- riding surface (transitions + flat bottom) -->
+    <path d="M120,180 C120,300 150,400 260,400 L540,400 C650,400 680,300 680,180"
+          fill="none" stroke="#3f3f3f" stroke-width="5"/>
+    <!-- top decks -->
+    <rect x="36" y="172" width="86" height="10" fill="#9a9a9a" stroke="#5a5a5a" stroke-width="1.5"/>
+    <rect x="678" y="172" width="86" height="10" fill="#9a9a9a" stroke="#5a5a5a" stroke-width="1.5"/>
+    <!-- coping (metal pipes at the lip of each quarter pipe) -->
+    <circle cx="120" cy="180" r="5.5" fill="#d9d9d9" stroke="#4a4a4a" stroke-width="2"/>
+    <circle cx="680" cy="180" r="5.5" fill="#d9d9d9" stroke="#4a4a4a" stroke-width="2"/>
+  </g>
+
+  <!-- SKATER RIG: outer group follows the ride path (gravity + pendulum timing) -->
+  <g id="skaterRig">
+    <animateMotion
+      calcMode="spline"
+      dur="8s" repeatCount="indefinite"
+      keyPoints="0;0.157;0.341;0.509;0.615;0.691;0.843;1"
+      keyTimes="0;0.2;0.4;0.485;0.555;0.625;0.81;1"
+      keySplines="0.5 0 1 1;
+                  0.25 0.25 0.75 0.75;
+                  0 0 0.5 1;
+                  0.5 0 1 1;
+                  0.4 0 0.6 1;
+                  0.25 0.25 0.75 0.75;
+                  0 0 0.58 1"
+      path="M120,180
+            C120,300 150,400 260,400
+            L540,400
+            C565,400 585,395 597,389
+            Q610,90 640,90
+            Q668,90 671,280
+            C674,320 640,395 540,400
+            L260,400
+            C150,400 120,300 120,180"/>
+
+    <!-- TILT: body banks with the ramp walls, stands up in the air.
+         90deg = horizontal on the vertical left wall, 0deg = flat bottom,
+         -70deg = leaning on the steep right transition before the pop. -->
+    <g id="skaterTilt">
+      <animateTransform attributeName="transform" type="rotate"
+        calcMode="spline"
+        dur="8s" repeatCount="indefinite"
+        keyTimes="0;0.2;0.4;0.485;0.555;0.625;0.81;1"
+        values="90;0;-70;-10;-75;0;0;90"
+        keySplines="0.5 0 1 1;
+                    0.25 0.25 0.75 0.75;
+                    0 0 0.5 1;
+                    0.5 0 1 1;
+                    0.4 0 0.6 1;
+                    0.25 0.25 0.75 0.75;
+                    0 0 0.58 1"/>
+
+      <!-- SKATEBOARD: deck, 2 trucks, 4 wheels. Spins a full 360 during the
+           aerial (kickflip) starting at the pop (t=0.40) and re-aligning at
+           t=0.52, before landing at t=0.555. -->
+      <g id="skateboard">
+        <animateTransform attributeName="transform" type="rotate"
+          calcMode="spline"
+          dur="8s" repeatCount="indefinite"
+          keyTimes="0;0.40;0.52;1"
+          values="0 0 -9;0 0 -9;360 0 -9;360 0 -9"
+          keySplines="0 0 1 1;0.25 0.1 0.4 1;0 0 1 1"/>
+        <!-- far-side wheels -->
+        <circle cx="-9" cy="-6" r="3.5" fill="#c9a227"/>
+        <circle cx="15" cy="-6" r="3.5" fill="#c9a227"/>
+        <!-- trucks -->
+        <rect x="-15" y="-10" width="7" height="3" fill="#666666"/>
+        <rect x="8" y="-10" width="7" height="3" fill="#666666"/>
+        <!-- deck with kicks -->
+        <path d="M -26 -12 Q -28 -18 -19 -16 L 19 -16 Q 28 -18 26 -12 Q 20 -9 -20 -9 Z"
+              fill="#e2574c" stroke="#8e2f27" stroke-width="1"/>
+        <!-- near-side wheels (touch the ramp surface at y=0) -->
+        <circle cx="-13" cy="-4.5" r="4.5" fill="#f4c531" stroke="#a67c00" stroke-width="1"/>
+        <circle cx="11" cy="-4.5" r="4.5" fill="#f4c531" stroke="#a67c00" stroke-width="1"/>
+      </g>
+
+      <!-- SKATER BODY: knees bent for absorption, arms out for balance,
+           facing right (rides fakie on the return, pivots at the zero-velocity
+           coping where the loop restarts). -->
+      <g id="skaterBody">
+        <!-- back leg -->
+        <path d="M-8,-15 L-7,-24 L0,-30" fill="none" stroke="#34495e"
+              stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- front leg -->
+        <path d="M10,-15 L13,-24 L2,-30" fill="none" stroke="#34495e"
+              stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- torso -->
+        <path d="M1,-30 L3,-46" fill="none" stroke="#3498db"
+              stroke-width="8" stroke-linecap="round"/>
+        <!-- back arm -->
+        <path d="M2,-43 L-11,-37" fill="none" stroke="#3498db"
+              stroke-width="4.5" stroke-linecap="round"/>
+        <!-- front arm -->
+        <path d="M3,-43 L17,-49" fill="none" stroke="#3498db"
+              stroke-width="4.5" stroke-linecap="round"/>
+        <!-- head -->
+        <circle cx="5" cy="-53" r="6" fill="#f0c8a0" stroke="#c68e69" stroke-width="1"/>
+        <!-- helmet -->
+        <path d="M -1 -53 A 6 6 0 0 1 11 -53 Z" fill="#e74c3c"/>
+      </g>
+    </g>
+  </g>
+</svg>
