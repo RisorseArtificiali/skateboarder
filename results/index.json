@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "count": 89,
+  "count": 91,
   "entries": [
     {
       "id": "anthropic-claude-haiku-5-5-constrained",
@@ -2032,6 +2032,100 @@
       },
       "quantization": "UD_Q4_K_XL",
       "svg": "results/inkling-2-mini-minimal.svg"
+    },
+    {
+      "id": "inkling-2-small-constrained",
+      "group_id": "inkling-2-small-constrained-5d065a3f342c",
+      "reasoning": {
+        "requested": "default",
+        "effort": null
+      },
+      "benchmark": "skateboard",
+      "prompt": "constrained",
+      "model": "Inkling-2-Small",
+      "endpoint": "http://192.168.11.36:8002/v1",
+      "timestamp": "2026-12-03T15:21:04+01:00",
+      "params": {
+        "max_tokens": 128000
+      },
+      "usage": {
+        "prompt_tokens": 288,
+        "completion_tokens": 24274,
+        "total_tokens": 24562,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 18654
+        }
+      },
+      "reasoning_tokens": 18654,
+      "finish_reason": "stop",
+      "svg_len": 12160,
+      "has_animation": true,
+      "uses_js": false,
+      "error": null,
+      "seconds": 808.7,
+      "contributor": "beelzetron",
+      "cost_usd": null,
+      "note": "nvidia GB10 pair",
+      "hardware": {
+        "os": "Linux 7.0.0-1019-nvidia",
+        "cpu": "Cortex-X925",
+        "ram_gb": 256
+      },
+      "engine": {
+        "name": "TensorFold"
+      },
+      "quantization": "EXL3 2.55 bpw",
+      "svg": "results/inkling-2-small-constrained.svg"
+    },
+    {
+      "id": "inkling-2-small-minimal",
+      "group_id": "inkling-2-small-minimal-32eb441ab803",
+      "reasoning": {
+        "requested": "default",
+        "effort": null
+      },
+      "benchmark": "skateboard",
+      "prompt": "minimal",
+      "model": "Inkling-2-Small",
+      "endpoint": "http://192.168.11.36:8002/v1",
+      "timestamp": "2026-12-03T15:17:18+01:00",
+      "params": {
+        "max_tokens": 128000
+      },
+      "usage": {
+        "prompt_tokens": 44,
+        "completion_tokens": 6098,
+        "total_tokens": 6142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3327
+        }
+      },
+      "reasoning_tokens": 3327,
+      "finish_reason": "stop",
+      "svg_len": 5844,
+      "has_animation": true,
+      "uses_js": false,
+      "error": null,
+      "seconds": 189.0,
+      "contributor": "beelzetron",
+      "cost_usd": null,
+      "note": "nvidia GB10 pair",
+      "hardware": {
+        "os": "Linux 7.0.0-1019-nvidia",
+        "cpu": "Cortex-X925",
+        "ram_gb": 256
+      },
+      "engine": {
+        "name": "TensorFold"
+      },
+      "quantization": "EXL3 2.55 bpw",
+      "svg": "results/inkling-2-small-minimal.svg"
     },
     {
       "id": "kimi-k3-constrained__wave3",
