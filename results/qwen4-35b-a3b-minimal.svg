@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+  <title>Skater doing kickflip ollies in a half-pipe</title>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bae6fd"/>
+      <stop offset="1" stop-color="#f0f9ff"/>
+    </linearGradient>
+    <linearGradient id="ramp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#94a3b8"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ======== SCENE ======== -->
+  <rect width="920" height="500" fill="url(#sky)"/>
+  <circle cx="820" cy="60" r="28" fill="#fde047" opacity="0.9"/>
+  <ellipse cx="200" cy="60" rx="55" ry="14" fill="#ffffff" opacity="0.8"/>
+  <ellipse cx="245" cy="70" rx="40" ry="11" fill="#ffffff" opacity="0.6"/>
+  <ellipse cx="560" cy="45" rx="45" ry="12" fill="#ffffff" opacity="0.7"/>
+
+  <!-- Half-pipe (concrete) -->
+  <path d="M 60 120 L 150 120 C 150 320 180 390 320 390
+           L 600 390 C 740 390 770 320 770 120
+           L 860 120 L 860 500 L 60 500 Z" fill="url(#ramp)"/>
+  <!-- Ride surface -->
+  <path d="M 60 120 L 150 120 C 150 320 180 390 320 390
+           L 600 390 C 740 390 770 320 770 120 L 860 120"
+        fill="none" stroke="#e2e8f0" stroke-width="6"/>
+  <!-- Copings (metal pipes at the lip) -->
+  <circle cx="150" cy="120" r="5" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+  <circle cx="770" cy="120" r="5" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+
+  <!-- ======== SKATER ========
+       Motion is sampled from energy conservation:
+       keyPoints/keyTimes below follow v = sqrt(v0^2 + 2*g*drop),
+       so the skater accelerates down the transitions and
+       decelerates symmetrically up the far side. The parabolic
+       ollie (Q 460 290) peaks mid-flat; the board's rotate values
+       follow the surface tangent (near-vertical at the coping). -->
+  <g>
+    <!-- position along pipe -->
+    <animateMotion dur="6s" repeatCount="indefinite"
+      calcMode="linear" rotate="0"
+      path="M 60 120 L 150 120 C 150 320 180 390 320 390
+            L 390 390 Q 460 290 530 390 L 600 390
+            C 740 390 770 320 770 120 L 860 120"
+      keyTimes="0;0.1221;0.1583;0.1822;0.2083;0.2256;0.2439;0.2623;0.2917;0.3177;0.3417;0.378;0.5;0.6221;0.6583;0.6823;0.7083;0.7377;0.7561;0.7745;0.7917;0.8157;0.8417;0.878;1"
+      keyPoints="0.0714;0.1722;0.2413;0.296;0.3651;0.4206;0.4802;0.5397;0.6349;0.704;0.7587;0.8278;0.9286;0.8278;0.7587;0.704;0.6349;0.5397;0.4802;0.4206;0.3651;0.296;0.2413;0.1722;0.0714"/>
+
+    <!-- body tilt = surface tangent angle -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+        dur="6s" repeatCount="indefinite" calcMode="linear"
+        values="80;82;58;25;0;-25;0;28;0;-23;-58;-82;-80;-82;-58;-23;0;-28;0;25;0;25;58;82;80"
+        keyTimes="0;0.1221;0.1583;0.1822;0.2083;0.2256;0.2439;0.2623;0.2917;0.3177;0.3417;0.378;0.5;0.6221;0.6583;0.6823;0.7083;0.7377;0.7561;0.7745;0.7917;0.8157;0.8417;0.878;1"/>
+
+      <!-- ======== BOARD (kickflip: flips about its long axis mid-air) ======== -->
+      <g transform="translate(0,-4.5)">
+        <g>
+          <animateTransform attributeName="transform" type="scale"
+            dur="6s" repeatCount="indefinite" calcMode="linear"
+            values="1 1;1 1;1 0.06;1 -1;1 0.06;1 1;1 1;1 0.06;1 -1;1 0.06;1 1;1 1"
+            keyTimes="0;0.2256;0.236;0.249;0.259;0.2623;0.7377;0.747;0.76;0.771;0.7745;1"/>
+          <rect x="-30" y="-5" width="60" height="4" rx="2" fill="#7c3aed"/>
+          <rect x="-20" y="-1" width="7" height="3" fill="#475569"/>
+          <rect x="13"  y="-1" width="7" height="3" fill="#475569"/>
+          <circle cx="-17" cy="1" r="3.5" fill="#fbbf24"/>
+          <circle cx="17"  cy="1" r="3.5" fill="#fbbf24"/>
+        </g>
+      </g>
+
+      <!-- ======== RIDER (crouches to pump, pops, tucks mid-air) ======== -->
+      <g>
+        <animateTransform attributeName="transform" type="translate"
+          dur="6s" repeatCount="indefinite" calcMode="linear"
+          values="0 0;0 4;0 5;0 -3;0 3;0 4;0 0;0 4;0 3;0 -3;0 5;0 4;0 0"
+          keyTimes="0;0.2083;0.2256;0.2439;0.2623;0.2917;0.5;0.7083;0.7377;0.7561;0.7745;0.7917;1"/>
+        <polyline points="14,-10 7,-22 0,-35" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="-14,-10 -7,-22 0,-35" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="0" y1="-35" x2="4" y2="-54" stroke="#f97316" stroke-width="9" stroke-linecap="round"/>
+        <line x1="4" y1="-52" x2="20" y2="-44" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+        <line x1="4" y1="-52" x2="-13" y2="-47" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="20" cy="-44" r="2.5" fill="#fcd9b8"/>
+        <circle cx="-13" cy="-47" r="2.5" fill="#fcd9b8"/>
+        <circle cx="6" cy="-61" r="6.5" fill="#fcd9b8"/>
+        <path d="M -0.7 -61 A 6.7 6.7 0 0 1 12.7 -61 Z" fill="#dc2626"/>
+      </g>
+    </g>
+  </g>
+</svg>
