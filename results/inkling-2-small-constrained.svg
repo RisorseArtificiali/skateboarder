@@ -1,0 +1,185 @@
+<svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc">
+  <title id="title">Skateboarder riding a vert half-pipe and performing an aerial board spin</title>
+  <desc id="desc">A side-view vert ramp with two opposing quarter pipes. The skater pendulum-pumps from the left lip through the flat bottom, up the right transition, launches above the right coping, performs a board rotation, lands back on the right transition, then returns across the flat and back up the left transition in one seamless loop.</desc>
+
+  <defs>
+    <!-- Reusable gradients; no external resources -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.62" stop-color="#dbeafe"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <radialGradient id="sunGrad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff7ad"/>
+      <stop offset="0.55" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+    <linearGradient id="concreteGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ca3af"/>
+      <stop offset="0.18" stop-color="#6b7280"/>
+      <stop offset="1" stop-color="#374151"/>
+    </linearGradient>
+    <linearGradient id="transitionGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4b5563"/>
+      <stop offset="0.18" stop-color="#d1d5db"/>
+      <stop offset="0.50" stop-color="#6b7280"/>
+      <stop offset="0.82" stop-color="#d1d5db"/>
+      <stop offset="1" stop-color="#4b5563"/>
+    </linearGradient>
+    <linearGradient id="copingGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9fafb"/>
+      <stop offset="0.45" stop-color="#9ca3af"/>
+      <stop offset="1" stop-color="#4b5563"/>
+    </linearGradient>
+    <linearGradient id="deckGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="0.5" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+
+    <!--
+      Full closed skater contact path:
+      left lip -> left transition -> flat bottom -> right transition -> vertical/parabolic air above right coping ->
+      land back on right transition -> flat bottom -> left transition -> left lip.
+      End equals start and Z closes the loop for a seamless repeat.
+    -->
+    <path id="fullRunPath" fill="none" stroke="none" d="M180 240 C190 420 350 535 600 535 C850 535 1010 420 1018 240 C1010 82 1132 66 890 405 C800 475 705 535 600 535 C350 535 190 420 180 240 Z"/>
+  </defs>
+
+  <!-- Background sky, sun and drifting clouds -->
+  <g id="background-sky">
+    <rect x="0" y="0" width="1200" height="675" fill="url(#skyGrad)"/>
+    <g id="sun-with-slow-rotating-rays" transform="translate(150 86)">
+      <g opacity="0.55" stroke="#fbbf24" stroke-width="6" stroke-linecap="round">
+        <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0" to="360" dur="72s" repeatCount="indefinite"/>
+        <line x1="0" y1="-66" x2="0" y2="-46"/>
+        <line x1="47" y1="-47" x2="32" y2="-32"/>
+        <line x1="66" y1="0" x2="46" y2="0"/>
+        <line x1="47" y1="47" x2="32" y2="32"/>
+        <line x1="0" y1="66" x2="0" y2="46"/>
+        <line x1="-47" y1="47" x2="-32" y2="32"/>
+        <line x1="-66" y1="0" x2="-46" y2="0"/>
+        <line x1="-47" y1="-47" x2="-32" y2="-32"/>
+      </g>
+      <circle cx="0" cy="0" r="38" fill="url(#sunGrad)" stroke="#f59e0b" stroke-width="3"/>
+    </g>
+    <g id="cloud-one" transform="translate(355 92)" fill="#ffffff" opacity="0.92">
+      <animateTransform attributeName="transform" attributeType="XML" type="translate" values="355 92;415 92;355 92" keyTimes="0;0.5;1" dur="28s" repeatCount="indefinite"/>
+      <ellipse cx="0" cy="0" rx="52" ry="17"/>
+      <ellipse cx="35" cy="4" rx="42" ry="15"/>
+      <ellipse cx="-35" cy="5" rx="38" ry="14"/>
+      <ellipse cx="10" cy="-13" rx="34" ry="15"/>
+    </g>
+    <g id="cloud-two" transform="translate(815 62)" fill="#ffffff" opacity="0.88">
+      <animateTransform attributeName="transform" attributeType="XML" type="translate" values="815 62;760 62;815 62" keyTimes="0;0.5;1" dur="34s" repeatCount="indefinite"/>
+      <ellipse cx="0" cy="0" rx="45" ry="14"/>
+      <ellipse cx="33" cy="4" rx="35" ry="12"/>
+      <ellipse cx="-31" cy="5" rx="32" ry="12"/>
+    </g>
+  </g>
+
+  <!-- Distant city/hill silhouette behind the ramp -->
+  <g id="distant-backdrop" opacity="0.9">
+    <path fill="#b7c6d8" d="M0 430 L60 430 60 355 112 355 112 405 168 405 168 320 235 320 235 425 292 425 292 378 360 378 360 445 0 445 Z"/>
+    <path fill="#a9bad0" d="M690 430 L742 430 742 345 805 345 805 410 865 410 865 300 920 300 920 425 985 425 985 370 1045 370 1045 430 1200 430 1200 675 690 675 Z"/>
+    <rect x="0" y="520" width="1200" height="155" fill="#6f8f4e"/>
+  </g>
+
+  <!-- Half-pipe/vert ramp: two quarter pipes facing each other across a flat bottom -->
+  <g id="half-pipe-vert-ramp">
+    <!-- Concrete mass: outside walls and caps frame the concave skating surface -->
+    <path fill="url(#concreteGrad)" stroke="#1f2937" stroke-width="4" stroke-linejoin="round" d="M70 600 L70 238 L180 238 C190 420 350 535 600 535 C850 535 1010 420 1020 238 L1130 238 L1130 600 Z"/>
+    <!-- Skating transition surface highlight -->
+    <path fill="none" stroke="url(#transitionGrad)" stroke-width="18" stroke-linecap="round" d="M180 238 C190 420 350 535 600 535 C850 535 1010 420 1020 238"/>
+    <path fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" opacity="0.65" d="M205 263 C225 405 365 510 600 510 C835 510 975 405 995 263"/>
+    <!-- Flat bottom scuffed concrete -->
+    <path d="M430 535 L770 535" stroke="#111827" stroke-width="7" stroke-linecap="round" opacity="0.25"/>
+    <path d="M455 526 L745 526" stroke="#f3f4f6" stroke-width="2" opacity="0.35"/>
+    <!-- Left and right coping cylinders, seen end-on -->
+    <g id="left-coping">
+      <circle cx="180" cy="238" r="13" fill="url(#copingGrad)" stroke="#374151" stroke-width="3"/>
+      <circle cx="180" cy="238" r="4.5" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+      <path d="M157 249 L205 249" stroke="#f8fafc" stroke-width="3" opacity="0.65"/>
+    </g>
+    <g id="right-coping">
+      <circle cx="1018" cy="238" r="13" fill="url(#copingGrad)" stroke="#374151" stroke-width="3"/>
+      <circle cx="1018" cy="238" r="4.5" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+      <path d="M995 249 L1044 249" stroke="#f8fafc" stroke-width="3" opacity="0.65"/>
+    </g>
+    <!-- Ramp deck caps, bolts and graffiti -->
+    <rect x="70" y="226" width="118" height="24" rx="7" fill="#4b5563" stroke="#1f2937" stroke-width="3"/>
+    <rect x="1012" y="226" width="118" height="24" rx="7" fill="#4b5563" stroke="#1f2937" stroke-width="3"/>
+    <circle cx="98" cy="238" r="3" fill="#d1d5db"/><circle cx="150" cy="238" r="3" fill="#d1d5db"/><circle cx="1043" cy="238" r="3" fill="#d1d5db"/><circle cx="1095" cy="238" r="3" fill="#d1d5db"/>
+    <text x="104" y="392" transform="rotate(-90 104 392)" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#e5e7eb" opacity="0.28" letter-spacing="4">VERT</text>
+    <text x="1100" y="392" transform="rotate(90 1100 392)" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#e5e7eb" opacity="0.28" letter-spacing="4">PIPE</text>
+  </g>
+
+  <!-- Skater assembly: outer group follows the closed physical path; inner board rotates during the air -->
+  <g id="skater-pendulum-and-air-assembly">
+    <!--
+      Real physics encoded by keyPoints/keyTimes:
+      slow near stopped lips, acceleration down the transition, maximum speed near the flat,
+      parabolic gravity arc during the aerial, then the same pendulum return to the starting left lip.
+    -->
+    <g id="skater-position-on-ramp">
+      <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" rotate="0"
+        keyPoints="0;0.11;0.197;0.30;0.394;0.51;0.651;0.73;0.803;0.90;0.97;1"
+        keyTimes="0;0.075;0.145;0.225;0.305;0.405;0.475;0.535;0.60;0.70;0.84;1">
+        <mpath xlink:href="#fullRunPath"/>
+      </animateMotion>
+
+      <!-- Skateboard: deck plus two trucks and four wheels; board spins through the aerial and is 360-aligned by landing -->
+      <g id="skateboard-deck-trucks-wheels" transform="translate(0 -16)">
+        <g id="skateboard-rotating-board-assembly">
+          <animateTransform attributeName="transform" attributeType="XML" type="rotate" values="0;0;360;360" keyTimes="0;0.31;0.45;1" dur="12s" repeatCount="indefinite"/>
+          <!-- Deck -->
+          <path fill="url(#deckGrad)" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round" d="M-47 0 C-47 -8 -33 -11 0 -11 C33 -11 47 -8 47 0 C47 8 33 12 0 12 C-33 12 -47 8 -47 0 Z"/>
+          <path fill="none" stroke="#fed7aa" stroke-width="2" opacity="0.85" d="M-38 -2 L38 -2"/>
+          <path fill="#111827" opacity="0.55" d="M-31 4 L-18 4 L-14 8 L-27 8 Z"/>
+          <!-- Trucks -->
+          <rect x="-29" y="10" width="16" height="6" rx="2" fill="#9ca3af" stroke="#374151" stroke-width="2"/>
+          <rect x="13" y="10" width="16" height="6" rx="2" fill="#9ca3af" stroke="#374151" stroke-width="2"/>
+          <!-- Four wheels -->
+          <circle cx="-29" cy="18" r="6.2" fill="#f8fafc" stroke="#1f2937" stroke-width="2"/>
+          <circle cx="-13" cy="18" r="6.2" fill="#f8fafc" stroke="#1f2937" stroke-width="2"/>
+          <circle cx="13" cy="18" r="6.2" fill="#f8fafc" stroke="#1f2937" stroke-width="2"/>
+          <circle cx="29" cy="18" r="6.2" fill="#f8fafc" stroke="#1f2937" stroke-width="2"/>
+          <circle cx="-29" cy="18" r="1.8" fill="#374151"/><circle cx="-13" cy="18" r="1.8" fill="#374151"/><circle cx="13" cy="18" r="1.8" fill="#374151"/><circle cx="29" cy="18" r="1.8" fill="#374151"/>
+        </g>
+      </g>
+
+      <!-- Human skater: shoes, legs, torso, arms and helmeted head -->
+      <g id="skater-body" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Shoes near the deck -->
+        <path d="M-34 -24 L-16 -24" stroke="#f8fafc" stroke-width="9"/>
+        <path d="M12 -24 L34 -24" stroke="#f8fafc" stroke-width="9"/>
+        <!-- Rear leg: hip to knee to foot -->
+        <path d="M-7 -72 L-24 -46 L-26 -28" stroke="#1f2937" stroke-width="12"/>
+        <!-- Front leg: hip to knee to foot -->
+        <path d="M12 -72 L25 -47 L23 -28" stroke="#374151" stroke-width="12"/>
+        <!-- Torso/jacket -->
+        <path d="M-8 -75 C-13 -101 -7 -123 8 -139" stroke="#2563eb" stroke-width="18"/>
+        <path d="M-10 -77 C-1 -82 14 -80 19 -73" stroke="#1d4ed8" stroke-width="8"/>
+        <!-- Back arm trailing for balance -->
+        <path d="M6 -124 C-19 -117 -31 -103 -38 -80" stroke="#1e40af" stroke-width="10"/>
+        <circle cx="-38" cy="-78" r="6" fill="#f2c9a0" stroke="none"/>
+        <!-- Front arm reaching forward/up during the ride -->
+        <path d="M9 -126 C31 -128 45 -115 55 -94" stroke="#2563eb" stroke-width="10"/>
+        <circle cx="56" cy="-92" r="6.2" fill="#f2c9a0" stroke="none"/>
+        <!-- Head and helmet -->
+        <circle cx="12" cy="-153" r="12.5" fill="#f2c9a0" stroke="#7c2d12" stroke-width="2"/>
+        <path d="M-2 -157 C1 -171 24 -171 27 -156 C18 -161 -8 -161 -2 -157 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+        <path d="M8 -151 L20 -151" stroke="#111827" stroke-width="2"/>
+        <path d="M14 -145 C18 -142 22 -143 25 -147" stroke="#111827" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Foreground safety pads and coping shadows -->
+  <g id="foreground-safety-pads" opacity="0.95">
+    <path d="M70 600 L1130 600 L1130 635 L70 635 Z" fill="#2f3a45"/>
+    <rect x="185" y="252" width="88" height="38" rx="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+    <rect x="927" y="252" width="88" height="38" rx="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+    <path d="M200 271 L258 271 M942 271 L1000 271" stroke="#fecaca" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>
